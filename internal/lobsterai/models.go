@@ -48,6 +48,9 @@ var staticModelIDs = []string{
 
 // staticContextWindow 是兜底表的上下文窗口（**本地估计值**，非远端权威值）。
 // 故这些条目的 Context 会照常给出，但展示名不编造、能力位不臆造。
+//
+// ⚠️ 兜底表没有任何倍率信息，因此**不给它套 Pricing**（保持 nil）：
+// 用它产出的空/零值定价会把「不知道」显示成「免费」。
 const staticContextWindow = 131072
 
 // staticCatalog 构造静态兜底条目。
@@ -552,6 +555,13 @@ func modelInfosOf(entries []entry) []meta.ModelInfo {
 		mi.Efforts = meta.CleanEfforts(e.Efforts)
 		mi.DefaultEffort = e.DefaultEffort
 		mi.CanDisableThinking = e.CanDisableThinking
+		// 倍率（W3-60）：只有**上游显式给出正数倍率**的条目才上报——normalizeEntry
+		// 已保证 HasMultiplier ⇔ Multiplier>0。缺失时不给条目，面板显「未知」：
+		// 把缺失当成「免费」是明确禁止的口径。
+		if e.HasMultiplier {
+			yes := true
+			mi.Pricing = &meta.Pricing{Rate: e.Multiplier, Explicit: &yes}
+		}
 		out = append(out, mi)
 	}
 	return out

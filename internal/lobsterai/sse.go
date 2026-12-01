@@ -287,7 +287,6 @@ type sseTool struct {
 	} `json:"function"`
 }
 
-
 // ssePromptDetails 是缓存命中计量（上游是否上报不确定，故用指针区分「没报」）。
 
 // usageOf 把上游原始 usage 对象转成协议用量（W3-34 统一口径）。
