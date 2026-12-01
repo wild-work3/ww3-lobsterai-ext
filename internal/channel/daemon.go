@@ -51,7 +51,7 @@ func Manifest() meta.Manifest {
 		ID:              PluginID,
 		Name:            "有道龙虾（LobsterAI）",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "LobsterAI", Config: map[string]any{}}},
-		Version:         "1.0.0",
+		Version:         "1.0.1",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{
 			Control:      plugin.ModeCall,

@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "id": "lobsterai",
-  "kind": "channel",
   "model": "lobsterai/mock-flash",
   "live_model": "lobsterai/deepseek-v3",
   "auth": {
