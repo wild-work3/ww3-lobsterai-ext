@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"wild-work3/lobsterai-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // Error 是渠道内部使用的类型化错误（携带分类、HTTP 状态与文案）。

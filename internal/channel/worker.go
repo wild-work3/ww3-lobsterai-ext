@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"wild-work3/lobsterai-ext/internal/lobsterai"
-	"wild-work3/lobsterai-ext/internal/protocol/chat"
-	"wild-work3/lobsterai-ext/internal/protocol/errkind"
-	"wild-work3/lobsterai-ext/internal/protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/plugin"
 )
 
 // generate 实现 chat.generate：解请求 → 取账号 → 流式桥接上游 SSE → 记账。

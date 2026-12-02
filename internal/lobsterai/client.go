@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"wild-work3/lobsterai-ext/internal/protocol/errkind"
-	"wild-work3/lobsterai-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // errKindSessionDead 等是本地别名，避免在 client.go 里到处写 errkind 前缀

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/lobsterai-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // errNoAccount 本地哨兵：没有可用凭据（**目录门控**），不是上游故障。
