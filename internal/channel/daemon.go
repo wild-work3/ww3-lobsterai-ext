@@ -51,7 +51,7 @@ func Manifest() meta.Manifest {
 		ID:              PluginID,
 		Name:            "有道龙虾（LobsterAI）",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "LobsterAI", Config: map[string]any{}}},
-		Version:         "1.0.1",
+		Version:         "1.0.2",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{
 			Control:      plugin.ModeCall,
@@ -62,7 +62,7 @@ func Manifest() meta.Manifest {
 			Control: []string{
 				"models.list", "config.schema", "config.get", "config.set",
 				"auth.methods", "auth.begin", "auth.status", "auth.finish", "auth.cancel",
-				"accounts.list", "accounts.resource_detail", "accounts.refresh", "accounts.checkin",
+				"accounts.list", "accounts.resource_detail", "accounts.refresh", "rewards.claim",
 				"credits.get", "stats.get", "health.check", "ping",
 			},
 			Conversation: []string{"chat.generate"},
@@ -130,7 +130,7 @@ func registry(d *Daemon) *plugin.Registry {
 	r.Handle("accounts.list", d.accountsList)
 	r.Handle("accounts.resource_detail", d.resourceDetail)
 	r.Handle("accounts.refresh", d.accountRefresh)
-	r.Handle("accounts.checkin", d.accountCheckin)
+	r.Handle("rewards.claim", d.accountCheckin)
 	r.Handle("models.list", d.modelsList)
 	r.Handle("credits.get", d.creditsGet)
 	r.Handle("stats.get", d.statsGet)
